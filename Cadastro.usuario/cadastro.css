@@ -30,7 +30,7 @@ body {
   display: none; /* Escondido no mobile */
   flex: 1;
   background-color: var(--laranja);
-  padding: 40px;
+  padding: 60px;
   color: white;
   position: relative;
   overflow: hidden;
@@ -50,7 +50,7 @@ body {
   gap: 10px;
   font-size: 24px;
   font-weight: 800;
-  margin-bottom: 60px;
+  margin-bottom: 80px;
 }
 
 .banner-content h1 {
