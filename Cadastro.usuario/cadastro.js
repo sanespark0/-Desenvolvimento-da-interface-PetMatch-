@@ -33,6 +33,6 @@ document.getElementById('form-cadastro').addEventListener('submit', (e) => {
   
   setTimeout(() => {
     alert(`Bem-vindo(a), ${nome}! Conta criada com sucesso.`);
-    // window.location.href = 'petmatch.html'; // Redireciona para a home
+    // window.location.href = 'index.html'; // Redireciona para a home
   }, 1000);
 });

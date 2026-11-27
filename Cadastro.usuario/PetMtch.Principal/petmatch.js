@@ -124,7 +124,7 @@ function renderizarNavbar() {
     </div>
     <ul class="nav-links">
       <li class="${paginaAtual === 'home' ? 'ativo' : ''}">
-        <a href="petmatch.html"><i class="ph ph-house"></i> <span>Home</span></a>
+        <a href="index.html"><i class="ph ph-house"></i> <span>Home</span></a>
       </li>
       <li class="${paginaAtual === 'explorar' ? 'ativo' : ''}">
         <a href="explorar.html"><i class="ph ph-magnifying-glass"></i> <span>Explorar</span></a>
@@ -208,7 +208,7 @@ function renderizarPaginaFavoritos() {
       <div style="text-align: center; margin-top: 40px; color: var(--texto-cinza);">
         <h2 style="font-size: 20px; margin-bottom: 8px;">Nenhum pet favoritado ainda 🐾</h2>
         <p>Explore a plataforma e clique no coração dos pets que você amou!</p>
-        <a href="petmatch.html" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: var(--laranja); color: white; border-radius: 12px; text-decoration: none; font-weight: 700;">Voltar para a Home</a>
+        <a href="index.html" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: var(--laranja); color: white; border-radius: 12px; text-decoration: none; font-weight: 700;">Voltar para a Home</a>
       </div>
     `;
     return;
