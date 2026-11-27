@@ -635,3 +635,29 @@ body {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
+/* ============================================
+   AJUSTES PARA CELULAR (RESPONSIVIDADE)
+   ============================================ */
+@media (max-width: 768px) {
+  
+  .hero-image {
+    display: none !important;
+  }
+
+  .sidebar-footer {
+    display: none !important;
+  }
+
+  .navbar {
+    padding: 10px 0 20px 0; 
+  }
+
+  .nav-links li a {
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .nav-links li a .icon {
+    font-size: 20px;
+  }
+}
