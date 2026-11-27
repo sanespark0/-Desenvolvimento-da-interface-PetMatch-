@@ -661,3 +661,25 @@ body {
     font-size: 20px;
   }
 }
+@media (max-width: 1023px)
+ {
+  .hero-section img.hero-image {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .sidebar-footer {
+    display: none !important;
+  }
+  .hero-section {
+    background: linear-gradient(135deg, #FFF5F0 0%, #FFE8D6 100%) !important;
+    padding: 24px !important;
+    text-align: center !important;
+  }
+
+  .hero-content {
+    max-width: 100% !important;
+  }
+  .navbar {
+    padding-bottom: 20px !important;
+  }
+}
