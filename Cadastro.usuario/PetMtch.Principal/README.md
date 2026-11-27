@@ -20,4 +20,4 @@ O PetMatch é uma plataforma web criada para conectar pessoas interessadas em ad
 - [x] Edição de perfil e configurações via modal
 
 ## 📸 Screenshot
-![Screenshot do PetMatch](./screenshot.png)
+![alt text](screenshot.png.png)
