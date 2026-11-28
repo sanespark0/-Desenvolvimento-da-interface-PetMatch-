@@ -99,7 +99,7 @@ function carregarFavoritosSalvos() {
     const petNome = card.getAttribute('data-nome');
     if (favoritosSalvos.includes(petNome)) {
       const btnFavorito = card.querySelector('.btn-favorito, .btn-favorito-lista');
-      if (btnFnavorito) {
+      if (btnFavorito) {
         btnFavorito.textContent = '❤️';
       }
     }
