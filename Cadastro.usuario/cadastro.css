@@ -27,7 +27,7 @@ body {
 
 /* ===== LADO ESQUERDO (BANNER) ===== */
 .auth-banner {
-  display: none; /* Escondido no mobile */
+  display: none;
   flex: 1;
   background-color: var(--laranja);
   padding: 60px;
@@ -71,7 +71,7 @@ body {
   width: 100%;
   max-width: 350px;
   border-radius: 24px;
-  margin-top: auto; /* Empurra a imagem pro final */
+  margin-top: auto; 
   box-shadow: 0 20px 40px rgba(0,0,0,0.2);
 }
 
@@ -113,12 +113,12 @@ body {
 
 /* ===== ETAPAS DO FORMULÁRIO ===== */
 .etapa {
-  display: none; /* Esconde todas as etapas */
+  display: none;
   animation: fadeIn 0.4s ease;
 }
 
 .etapa.ativa {
-  display: block; /* Mostra só a ativa */
+  display: block;
 }
 
 @keyframes fadeIn {
@@ -165,7 +165,7 @@ body {
 }
 
 .radio-card input {
-  display: none; /* Esconde o radio padrão */
+  display: none;
 }
 
 .radio-content {
@@ -247,6 +247,6 @@ body {
 /* ===== RESPONSIVO (Desktop) ===== */
 @media (min-width: 900px) {
   .auth-banner {
-    display: flex; /* Mostra o banner no desktop */
+    display: flex; 
   }
 }

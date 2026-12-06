@@ -1,23 +1,27 @@
-document.getElementById('form-login').addEventListener('submit', (e) => {
-  e.preventDefault(); 
+document.getElementById('form-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const botao = form.querySelector('.btn-primary');
+  const email = document.getElementById('email').value.trim();
+  const senha = document.getElementById('senha').value;
 
-  const email = document.getElementById('email').value;
-  const botao = e.target.querySelector('.btn-primary');
-
-  // Efeito de carregamento
+  botao.disabled = true;
   botao.textContent = 'Entrando...';
-  botao.style.opacity = '0.7';
 
+  const r = await PetMatchAuth.login(email, senha);
+
+  if (!r.ok) {
+    PetMatchAuth.avisar(form, r.erro, true);
+    botao.disabled = false;
+    botao.textContent = 'Entrar';
+    return;
+  }
+
+  if (r.demo) PetMatchAuth.avisar(form, 'Modo demonstração: a API está indisponível.');
+  botao.textContent = 'Sucesso! ✓';
+  botao.style.backgroundColor = '#4CAF50';
   setTimeout(() => {
-    // Pega o nome antes do @ para personalizar a Home
-    const nomeUsuario = email.split('@')[0];
-    localStorage.setItem('petmatch_usuario', nomeUsuario);
-
-    botao.textContent = 'Sucesso! ✓';
-    botao.style.backgroundColor = '#4CAF50';
-
-    setTimeout(() => {
-      window.location.href = 'petmatch.html';
-    }, 1000);
-  }, 1000);
+    const voltar = new URLSearchParams(window.location.search).get('voltar') || '';
+    window.location.href = /^[\w-]+\.html$/.test(voltar) ? `../${voltar}` : '../index.html';
+  }, 800);
 });

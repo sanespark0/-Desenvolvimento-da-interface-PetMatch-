@@ -1,15 +1,10 @@
-// ============================================
-// CONTROLE DE ETAPAS DO CADASTRO
-// ============================================
-
 function proximaEtapa(numeroEtapa) {
-  // Pega todas as etapas
-  const etapas = document.querySelectorAll('.etapa');
-  
-  // Remove a classe ativa de todas
-  etapas.forEach(etapa => etapa.classList.remove('ativa'));
-  
-  // Adiciona a classe ativa na etapa correta
+  if (numeroEtapa === 2) {
+    for (const campo of document.querySelectorAll('#etapa-1 input')) {
+      if (!campo.reportValidity()) return;
+    }
+  }
+  document.querySelectorAll('.etapa').forEach((etapa) => etapa.classList.remove('ativa'));
   document.getElementById(`etapa-${numeroEtapa}`).classList.add('ativa');
 }
 
@@ -17,22 +12,39 @@ function voltarEtapa(numeroEtapa) {
   proximaEtapa(numeroEtapa);
 }
 
-// Quando o formulário for enviado (na Etapa 2)
-document.getElementById('form-cadastro').addEventListener('submit', (e) => {
-  e.preventDefault(); // Evita recarregar a página
-  
-  // Aqui você pode pegar os valores e simular o cadastro
-  const nome = document.getElementById('nome').value;
-  const email = document.getElementById('email').value;
-  const objetivo = document.querySelector('input[name="objetivo"]:checked').value;
-  
-  // Feedback pro usuário
-  const botao = e.target.querySelector('.btn-primary');
+document.getElementById('form-cadastro').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const botao = form.querySelector('.btn-primary');
+
+  const nome = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const senha = document.getElementById('senha').value;
+  const objetivo = document.querySelector('input[name="objetivo"]:checked')?.value ?? null;
+  const cidade = document.getElementById('cidade').value.trim();
+
+  if (senha.length < 8) {
+    PetMatchAuth.avisar(form, 'A senha precisa ter pelo menos 8 caracteres.', true);
+    return;
+  }
+
+  botao.disabled = true;
   botao.textContent = 'Criando conta...';
-  botao.style.backgroundColor = '#4CAF50'; // Verde
-  
+
+  const r = await PetMatchAuth.cadastrar({ nome, email, senha, objetivo });
+
+  if (!r.ok) {
+    PetMatchAuth.avisar(form, r.erro, true);
+    botao.disabled = false;
+    botao.textContent = 'Criar conta';
+    return;
+  }
+
+  if (r.demo) PetMatchAuth.avisar(form, 'Modo demonstração: a API está indisponível.');
+  PetMatchAuth.atualizar({ nome, cidade }); // a cidade aparece no perfil
+  botao.textContent = 'Conta criada! ✓';
+  botao.style.backgroundColor = '#4CAF50';
   setTimeout(() => {
-    alert(`Bem-vindo(a), ${nome}! Conta criada com sucesso.`);
-    // window.location.href = 'index.html'; // Redireciona para a home
-  }, 1000);
+    window.location.href = '../index.html';
+  }, 900);
 });

@@ -1,88 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PetMatch - Perfil</title>
-  <link rel="stylesheet" href="petmatch.css">
-  <link rel="icon" type="image/svg+xml" href="img/paw-print.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    .perfil-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px; margin-top: 20px; }
-    .perfil-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--branco); box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 16px; }
-    .perfil-header h2 { font-size: 22px; font-weight: 800; }
-    .perfil-header p { color: var(--texto-cinza); font-size: 14px; margin-bottom: 16px; }
-    
-    .perfil-stats { display: flex; gap: 24px; justify-content: center; margin-bottom: 32px; }
-    .perfil-stats div { text-align: center; }
-    .perfil-stats strong { display: block; font-size: 18px; font-weight: 800; color: var(--laranja); }
-    .perfil-stats span { font-size: 12px; color: var(--texto-cinza); font-weight: 600; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PetMatch — Perfil</title>
+    <link rel="stylesheet" href="petmatch.css" />
+    <link rel="icon" type="image/svg+xml" href="img/paw-print.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <nav class="navbar" id="navbar-container"></nav>
 
-    .perfil-menu { background: var(--branco); border-radius: 20px; overflow: hidden; box-shadow: var(--sombra-card); }
-    .perfil-item { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--borda); text-decoration: none; color: var(--texto-escuro); font-weight: 700; font-size: 14px; transition: background 0.2s; }
-    .perfil-item:last-child { border-bottom: none; }
-    .perfil-item:hover { background: var(--fundo); }
-    .perfil-item .icon { font-size: 18px; }
-    .perfil-item .arrow { margin-left: auto; color: var(--texto-cinza); }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <nav class="navbar" id="navbar-container"></nav>
+      <main class="conteudo">
+        <header class="desktop-header">
+          <h1>Meu Perfil 👤</h1>
+        </header>
 
-    <main class="conteudo">
-      <header class="desktop-header">
-        <h1>Meu Perfil 👤</h1>
-      </header>
+        <section class="perfil-header">
+          <img id="foto-perfil" class="perfil-avatar" alt="Sua foto de perfil" />
+          <h2 id="nome-perfil"></h2>
+          <p id="bio-perfil"></p>
+          <p class="perfil-meta" id="meta-perfil"></p>
+        </section>
 
-      
-      <section class="perfil-header">
-      
-        <img src="img/eu.jpeg" alt="Foto de perfil" class="perfil-avatar" id="foto-perfil">
-        
-        <h2 id="nome-perfil">Josane Oliveira</h2>
-        <p>Amante de animais 🐾</p>
-      </section>
+        <section class="perfil-stats">
+          <div><strong id="stat-favoritos">0</strong><span>Favoritos</span></div>
+          <div><strong id="stat-desde">—</strong><span>Membro desde</span></div>
+        </section>
 
-      <!-- Estatísticas -->
-      <section class="perfil-stats">
-        <div>
-          <strong>2</strong>
-          <span>Adoções</span>
+        <section class="perfil-menu">
+          <button type="button" class="perfil-item" id="abrir-editar">
+            <span class="icon">✏️</span> Editar perfil <span class="arrow">›</span>
+          </button>
+          <a href="favoritos.html" class="perfil-item">
+            <span class="icon">💜</span> Meus favoritos <span class="arrow">›</span>
+          </a>
+          <a href="mensagens.html" class="perfil-item">
+            <span class="icon">💬</span> Minhas mensagens <span class="arrow">›</span>
+          </a>
+          <button type="button" class="perfil-item" id="abrir-config">
+            <span class="icon">⚙️</span> Configurações <span class="arrow">›</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="dlg-editar" aria-labelledby="t-editar">
+      <form class="dlg-form" id="form-editar">
+        <h2 id="t-editar">Editar perfil</h2>
+
+        <div class="campo-foto">
+          <img id="previa-foto" alt="" />
+          <label class="btn-sec">
+            Trocar foto
+            <input type="file" id="campo-foto" accept="image/*" hidden />
+          </label>
+          <button type="button" class="btn-link" id="remover-foto">Remover</button>
         </div>
-        <div>
-          <strong>12</strong>
-          <span>Favoritos</span>
-        </div>
-        <div>
-          <strong>5</strong>
-          <span>Mensagens</span>
-        </div>
-      </section>
 
-      <!-- Menu de Opções -->
-      <section class="perfil-menu">
-        <a href="#" class="perfil-item">
-          <span class="icon">✏️</span> Editar Perfil
-          <span class="arrow">›</span>
-        </a>
-        <a href="favoritos.html" class="perfil-item">
-          <span class="icon">💜</span> Meus Favoritos
-          <span class="arrow">›</span>
-        </a>
-        <a href="#" class="perfil-item">
-          <span class="icon">📋</span> Histórico de Adoção
-          <span class="arrow">›</span>
-        </a>
-        <a href="#" class="perfil-item">
-          <span class="icon">⚙️</span> Configurações
-          <span class="arrow">›</span>
-        </a>
-      </section>
-    </main>
-  </div>
+        <label>Nome
+          <input id="campo-nome" required maxlength="60" autocomplete="name" />
+        </label>
+        <label>E-mail
+          <input id="campo-email" type="email" disabled />
+        </label>
+        <label>Cidade
+          <input id="campo-cidade" maxlength="60" autocomplete="address-level2" />
+        </label>
+        <label>Sobre você
+          <textarea id="campo-bio" maxlength="140" rows="3" placeholder="Ex.: Amante de animais 🐾"></textarea>
+        </label>
 
-  <script src="pet.dados.js"></script>
-  <script src="petmatch.js"></script>
-</body>
+        <div class="dlg-acoes">
+          <button type="button" class="btn-sec" data-fechar>Cancelar</button>
+          <button type="submit" class="btn-hero">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dlg-config" aria-labelledby="t-config">
+      <div class="dlg-form">
+        <h2 id="t-config">Configurações</h2>
+        <ul class="config-lista">
+          <li>
+            <div><strong>Limpar favoritos</strong><span>Remove os pets favoritados neste navegador.</span></div>
+            <button type="button" class="btn-sec" id="limpar-fav">Limpar</button>
+          </li>
+          <li>
+            <div><strong>Sair da conta</strong><span>Você pode entrar de novo quando quiser.</span></div>
+            <button type="button" class="btn-sec" id="sair">Sair</button>
+          </li>
+          <li>
+            <div><strong>Apagar meus dados</strong><span>Exclui perfil e favoritos deste navegador.</span></div>
+            <button type="button" class="btn-perigo" id="apagar-dados">Apagar</button>
+          </li>
+        </ul>
+        <div class="dlg-acoes">
+          <button type="button" class="btn-sec" data-fechar>Fechar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="auth.js"></script>
+    <script src="petmatch.js"></script>
+    <script src="perfil.js"></script>
+  </body>
 </html>

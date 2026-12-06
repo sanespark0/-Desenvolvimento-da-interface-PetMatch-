@@ -1,0 +1,10 @@
+[
+  { "id": 1, "nome": "Luna", "raca": "Golden Retriever", "idade": "2 anos", "cidade": "São Paulo, SP", "genero": "Fêmea", "distancia": "A 1.5 km de distância", "categoria": "cao", "imagemUrl": "Luna.jpg" },
+  { "id": 2, "nome": "Atenes", "raca": "American Wirehair", "idade": "1 ano", "cidade": "São Paulo, SP", "genero": "Fêmea", "distancia": "A 1.5 km de distância", "categoria": "gato", "imagemUrl": "Atenes.jpeg" },
+  { "id": 3, "nome": "Thor", "raca": "Husky Siberiano", "idade": "3 anos", "cidade": "São Paulo, SP", "genero": "Macho", "distancia": "A 3.0 km de distância", "categoria": "cao", "imagemUrl": "Thor.png" },
+  { "id": 4, "nome": "Nala", "raca": "Gato Persa", "idade": "4 anos", "cidade": "São Paulo, SP", "genero": "Fêmea", "distancia": "A 2.2 km de distância", "categoria": "gato", "imagemUrl": "Nala.png" },
+  { "id": 5, "nome": "Dudu", "raca": "Frajola", "idade": "4 meses", "cidade": "Centro, São Paulo", "genero": "Macho", "categoria": "gato", "imagemUrl": "Dudu.jpg" },
+  { "id": 6, "nome": "Pipoca", "raca": "Siamês", "idade": "1 ano", "cidade": "Centro, São Paulo", "genero": "Fêmea", "categoria": "gato", "imagemUrl": "pipoca.jpeg" },
+  { "id": 7, "nome": "Bolt", "raca": "Border Collie", "idade": "1 ano", "cidade": "Zona Sul, São Paulo", "genero": "Macho", "categoria": "cao", "imagemUrl": "https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=500" },
+  { "id": 8, "nome": "Mel", "raca": "Coelho Mini Lop", "idade": "6 meses", "cidade": "Zona Norte, São Paulo", "genero": "Fêmea", "categoria": "coelho", "imagemUrl": "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=500" }
+]
