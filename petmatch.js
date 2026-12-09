@@ -2,7 +2,7 @@
 // PETMATCH — RENDERIZAÇÃO E INTERATIVIDADE
 // ============================================
 
-const API_URL = 'https://localhost:44383/api/pets';
+const API_URL = 'https://localhost:7189/api/pets';
 const CHAVE_FAVORITOS = 'petmatch_favoritos';
 
 let cachePets = null;

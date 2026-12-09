@@ -1,7 +1,7 @@
 // ============================================
 // PETMATCH — AUTENTICAÇÃO E PERFIL
 // ============================================
-const AUTH_API = 'https://localhost:44383/api/usuarios';
+const AUTH_API = 'https://localhost:7189/api/usuarios';
 const CHAVE_SESSAO = 'petmatch_usuario'; // quem está logado: id, nome, e-mail
 const CHAVE_PERFIS = 'petmatch_perfis'; // dados do perfil por e-mail: foto, bio, cidade...
 const ROTAS = { login: 'login.usuario/login.html', cadastro: 'Cadastro.usuario/cadastro.html' };

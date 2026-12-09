@@ -41,7 +41,7 @@ document.getElementById('form-cadastro').addEventListener('submit', async (e) =>
   }
 
   if (r.demo) PetMatchAuth.avisar(form, 'Modo demonstração: a API está indisponível.');
-  PetMatchAuth.atualizar({ nome, cidade }); // a cidade aparece no perfil
+  PetMatchAuth.atualizar({ nome, cidade });
   botao.textContent = 'Conta criada! ✓';
   botao.style.backgroundColor = '#4CAF50';
   setTimeout(() => {
