@@ -8,9 +8,8 @@ Tela inicial do PetMatch
 ![alt text](screenshot.png.png)
 
 🔗 Links
-Protótipo no Figma
-Acessar o Site
-
+[Protótipo no Figma](https://www.figma.com/design/f0litjGeWRK3CGKVRObMWf/petmatch?node-id=0-1&p=f&t=a1moqNJrjKdZ4rtH-0)
+ [Acessar o Site]( https://sanespark0.github.io/-Desenvolvimento-da-interface-PetMatch-/)
 Sobre a versão publicada: a API roda apenas localmente. No site do GitHub Pages os pets vêm do arquivo pets.json e login/cadastro funcionam em modo demonstração (dados guardados só no navegador). Para ver o sistema completo, rode a API como descrito abaixo.
 
 ✨ Funcionalidades
